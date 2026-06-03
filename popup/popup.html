@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- State: IDLE -->
+  <div id="state-idle">
+    <div class="video-info">
+      <span id="video-title">Loading video info...</span>
+    </div>
+    <button id="btn-generate">Generate Skill</button>
+    <a href="#" id="open-settings">Settings</a>
+  </div>
+
+  <!-- State: GENERATING -->
+  <div id="state-generating" hidden>
+    <div class="status-label" id="status-text">Extracting transcript...</div>
+    <div class="progress-bar"><div id="progress-fill"></div></div>
+    <pre id="skill-preview"></pre>
+  </div>
+
+  <!-- State: DONE -->
+  <div id="state-done" hidden>
+    <div class="success-label">Skill Ready</div>
+    <pre id="skill-output"></pre>
+    <div class="action-row">
+      <button id="btn-copy">Copy</button>
+      <button id="btn-download">Download .zip</button>
+      <button id="btn-reset">New Skill</button>
+    </div>
+  </div>
+
+  <!-- State: ERROR -->
+  <div id="state-error" hidden>
+    <div class="error-label" id="error-message"></div>
+    <button id="btn-retry">Retry</button>
+  </div>
+
+  <script src="../lib/jszip.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
